@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, CheckCircle2, Heart, HeartHandshake, Lock, ShieldCheck, UserPlus } from 'lucide-react';
+import { Check, CheckCircle2, Heart, HeartHandshake, Lock, Mail, MapPin, Phone, ShieldCheck, UserPlus } from 'lucide-react';
 import {
   ALLOWED_PARTICIPANT_TYPES,
   fetchServerRegistrationCount,
@@ -201,6 +201,43 @@ export default function RegistrationSection({ onShowToast }) {
                 No se comparten con terceros ni se utilizan con fines comerciales. Se almacenan de manera protegida con
                 validación de integridad para cuidar tu privacidad.
               </p>
+            </div>
+
+            {/* Ubicación y Mapa Interactivo (Iquitos - Loreto) */}
+            <div className="glass-surface p-5 sm:p-6 space-y-3">
+              <div className="space-y-1.5">
+                <p className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-purpura-950">
+                  <MapPin className="w-4 h-4 text-coral-500 shrink-0" />
+                  <span>Iquitos, Maynas • Loreto, Perú</span>
+                </p>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-purpura-800">
+                  <a
+                    href="tel:113"
+                    className="inline-flex items-center gap-1.5 underline decoration-purpura-400 hover:text-purpura-950 transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-turquesa-600 shrink-0" />
+                    <span>Línea 113</span>
+                  </a>
+                  <span className="text-slate-400">•</span>
+                  <a
+                    href="mailto:contacto@vincora-iquitos.pe"
+                    className="inline-flex items-center gap-1.5 underline decoration-purpura-400 hover:text-purpura-950 transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-celeste-600 shrink-0" />
+                    <span>contacto@vincora-iquitos.pe</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-white/85 shadow-inner bg-white/60">
+                <iframe
+                  title="Mapa de Iquitos, Maynas - Loreto, Perú"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=-73.285%2C-3.770%2C-73.220%2C-3.726&layer=mapnik&marker=-3.7491%2C-73.2538"
+                  className="w-full h-56 border-0 block"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
           </div>
 
