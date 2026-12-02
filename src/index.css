@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   FUTURISMO CÁLIDO + GLASSMORPHISM & AURORA BACKGROUND
+   ========================================================= */
+html,
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FAF5EE' stroke='%237E22CE' stroke-width='2.2'/%3E%3Cpath d='M16 23 C15.6 23 9 17.5 7 13.5 C5 9.5 7 5.5 11 5.5 C13.5 5.5 15.2 7.2 16 8.5 C16.8 7.2 18.5 5.5 21 5.5 C25 5.5 27 9.5 25 13.5 C23 17.5 16.4 23 16 23 Z' fill='%23FF6F61'/%3E%3C/svg%3E") 16 16, auto;
+  background-color: #FDF8F5;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+a,
+button,
+input[type="range"],
+input[type="text"],
+input[type="email"],
+select,
+[role="button"],
+.cursor-pointer {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23FDE2E4' stroke='%23FF007F' stroke-width='2.4'/%3E%3Cpath d='M16 23 C15.6 23 9 17.5 7 13.5 C5 9.5 7 5.5 11 5.5 C13.5 5.5 15.2 7.2 16 8.5 C16.8 7.2 18.5 5.5 21 5.5 C25 5.5 27 9.5 25 13.5 C23 17.5 16.4 23 16 23 Z' fill='%23FF007F'/%3E%3C/svg%3E") 16 16, pointer;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  cursor: text;
+}
+
+/* Fondo Aurora luminoso: Lavanda + Durazno/Rosa pastel + Verde Menta claro */
+.aurora-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(216, 180, 254, 0.55) 0%, rgba(216, 180, 254, 0) 48%),
+    radial-gradient(circle at 86% 18%, rgba(167, 243, 208, 0.52) 0%, rgba(167, 243, 208, 0) 46%),
+    radial-gradient(circle at 52% 48%, rgba(254, 215, 170, 0.48) 0%, rgba(254, 215, 170, 0) 52%),
+    radial-gradient(circle at 18% 82%, rgba(251, 207, 232, 0.54) 0%, rgba(251, 207, 232, 0) 48%),
+    radial-gradient(circle at 84% 84%, rgba(153, 246, 228, 0.45) 0%, rgba(153, 246, 228, 0) 50%),
+    linear-gradient(135deg, #F5EEFF 0%, #FFF1EB 48%, #ECFDF5 100%);
+}
+
+@keyframes auroraFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.aurora-orb {
+  animation: auroraFloat 14s ease-in-out infinite;
+}
+
+/* Contenedores Glassmorphism */
+.glass-navbar {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 36px rgba(88, 28, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+}
+
+.glass-hero-shell {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.46) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 32px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 28px 70px -16px rgba(107, 33, 168, 0.14),
+    0 0 0 1px rgba(153, 246, 228, 0.55),
+    0 0 42px rgba(216, 180, 254, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.glass-hero-shell::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 33px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(167, 243, 208, 0.9), rgba(255, 255, 255, 0.8), rgba(216, 180, 254, 0.9));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 28px;
+  box-shadow: 0 18px 46px rgba(88, 28, 135, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(88, 28, 135, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.glass-tile-btn {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(88, 28, 135, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.glass-tile-btn:hover {
+  background: rgba(255, 255, 255, 0.84);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(126, 34, 206, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Claymorphism 3D suave */
+.clay-stage {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(243, 232, 255, 0.45) 55%, rgba(204, 251, 241, 0.5));
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    16px 18px 36px rgba(107, 33, 168, 0.1),
+    -10px -10px 24px rgba(255, 255, 255, 0.85),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.95),
+    inset -6px -6px 14px rgba(192, 132, 252, 0.12);
+}
+
+/* Botones degradado morado */
+.btn-morado-pill {
+  background: linear-gradient(135deg, #A855F7 0%, #7E22CE 52%, #581C87 100%);
+  box-shadow: 0 10px 26px rgba(126, 34, 206, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.btn-morado-pill:hover {
+  background: linear-gradient(135deg, #B56BFF 0%, #8B2CE0 52%, #6B21A8 100%);
+  box-shadow: 0 14px 32px rgba(126, 34, 206, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Botón flotante Pausa de Calma en tono rosa pastel */
+.btn-pausa-pastel {
+  background: linear-gradient(135deg, rgba(253, 226, 228, 0.92) 0%, rgba(251, 207, 232, 0.92) 52%, rgba(249, 168, 212, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 32px rgba(244, 114, 182, 0.34),
+    0 4px 12px rgba(126, 34, 206, 0.1),
+    inset 0 2px 4px rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+}
+
+.btn-pausa-pastel:hover {
+  background: linear-gradient(135deg, #FFE4EC 0%, #FBCFE8 55%, #F9A8D4 100%);
+  box-shadow: 0 16px 38px rgba(236, 72, 153, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+}
+
+/* Resplandor del botón rosa intenso (formulario) */
+.btn-rosa-caliente {
+  background: linear-gradient(135deg, #FF1493 0%, #FF007F 50%, #E60067 100%);
+  box-shadow: 0 8px 24px rgba(255, 20, 147, 0.45), 0 2px 8px rgba(230, 0, 103, 0.35);
+}
+
+.btn-rosa-caliente:hover {
+  background: linear-gradient(135deg, #FF2E9D 0%, #FF1A8C 50%, #FA0070 100%);
+  box-shadow: 0 12px 30px rgba(255, 20, 147, 0.65), 0 0 15px rgba(255, 0, 127, 0.5);
+}
+
+/* Barra lateral flotante minimalista (esquina inferior izquierda) */
+.floating-dock {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border-radius: 9999px;
+  box-shadow: 0 14px 36px rgba(88, 28, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ANIMACIÓN DE LATIDOS SUAVES PARA EL BOTÓN Y EL CORAZÓN DEL MODAL */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.45));
+  }
+  28% {
+    transform: scale(1.02);
+  }
+  42% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 14px rgba(236, 72, 153, 0.6));
+  }
+  65% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleHeartPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 12px 24px rgba(255, 20, 147, 0.32));
+  }
+  25% {
+    transform: scale(1.055);
+    filter: drop-shadow(0 16px 32px rgba(255, 0, 127, 0.48));
+  }
+  45% {
+    transform: scale(1.015);
+  }
+  65% {
+    transform: scale(1.075);
+    filter: drop-shadow(0 18px 36px rgba(126, 34, 206, 0.42));
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.45s infinite ease-in-out;
+  transform-origin: center;
+}
+
+.animate-gentle-heart {
+  animation: gentleHeartPulse 2.4s infinite ease-in-out;
+  transform-origin: center;
+}
+
+.heart-paused {
+  animation-play-state: paused;
+}
+
+/* Tarjetas volteables Mitos y Realidades */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 28px;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Sliders personalizados */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 9px;
+  border-radius: 999px;
+  background: #E9D5FF;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #7E22CE;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(126, 34, 206, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].slider-celeste {
+  background: #BAE6FD;
+}
+
+input[type="range"].slider-celeste::-webkit-slider-thumb {
+  background: #0284C7;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+}
+

@@ -1,0 +1,88 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    './index.html',
+    './src/**/*.{js,jsx,ts,tsx}',
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Poppins', 'sans-serif'],
+      },
+      colors: {
+        beige: {
+          50: '#FDFBF7',
+          100: '#FAF5EE',
+          200: '#F5EBE0',
+          300: '#EBDCCB',
+          400: '#DEC7B2',
+          500: '#C9AE97',
+          600: '#A88D76',
+        },
+        rosadoPastel: {
+          50: '#FFF5F7',
+          100: '#FDE2E4',
+          200: '#FBCFE8',
+          300: '#F9A8D4',
+          400: '#F472B6',
+          500: '#EC4899',
+        },
+        coral: {
+          50: '#FFF1F0',
+          100: '#FFE2DF',
+          200: '#FFC5C0',
+          300: '#FFA097',
+          400: '#FF7B6E',
+          500: '#FF6F61',
+          600: '#E65345',
+          700: '#C7382B',
+        },
+        purpura: {
+          50: '#FAF5FF',
+          100: '#F3E8FF',
+          200: '#E9D5FF',
+          300: '#D8B4FE',
+          400: '#C084FC',
+          500: '#A855F7',
+          600: '#9333EA',
+          700: '#7E22CE',
+          800: '#6B21A8',
+          900: '#581C87',
+          950: '#3B0764',
+        },
+        celeste: {
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#BAE6FD',
+          300: '#7DD3FC',
+          400: '#38BDF8',
+          500: '#0EA5E9',
+          600: '#0284C7',
+          700: '#0369A1',
+        },
+        turquesa: {
+          50: '#F0FDFA',
+          100: '#CCFBF1',
+          200: '#99F6E4',
+          300: '#5EEAD4',
+          400: '#2DD4BF',
+          500: '#14B8A6',
+          600: '#0D9488',
+          700: '#0F766E',
+          800: '#115E59',
+        },
+        rosaCaliente: {
+          400: '#FF3399',
+          500: '#FF007F',
+          600: '#E60067',
+          700: '#CC0052',
+          800: '#B30047',
+          glow: '#FF1493',
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+
